@@ -1,0 +1,49 @@
+[project]
+name = "dashai-tabicl"
+version = "0.1.0"
+description = "Adds the TabICLv2 tabular foundation model to DashAI for tabular classification and regression without training."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Emilio Diaz" },
+]
+keywords = ["DashAI", "Model"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Plugins",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "dashAI>=0.11.0",
+    "numpy",
+    "tabicl>=2.2",
+    "torch>=2.6",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.entry-points.'dashai.plugins']
+TabICLClassifier = "dashai_tabicl.tabicl_models:TabICLClassifier"
+TabICLRegression = "dashai_tabicl.tabicl_models:TabICLRegression"
+
+[project.urls]
+Homepage = "https://github.com/Irozuku/dashai-tabicl"
+Issues = "https://github.com/Irozuku/dashai-tabicl/issues"
+DashAI = "https://github.com/DashAISoftware/DashAI"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not weights'"
+markers = ["weights: downloads the TabICL checkpoints from Hugging Face"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
