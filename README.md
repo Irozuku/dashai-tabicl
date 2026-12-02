@@ -137,6 +137,6 @@ The model weights have their own license:
 
 The dependencies whose license differs from MIT:
 
-- [tabicl](https://github.com/soda-inria/tabicl): BSD 3 Clause license, copyright the Soda team at Inria.
+- [tabicl](https://github.com/soda-inria/tabicl): BSD 3 Clause license, copyright the Soda team at Inria. Its LICENSE file states that the code in its `src/tabicl/forecast` directory is currently derived work from [TabPFN-TS](https://github.com/PriorLabs/tabpfn-time-series) and is under the Apache License 2.0, copyright 2025 Prior Labs GmbH. This plugin does not use that code, since it covers only classification and regression.
 - [PyTorch](https://github.com/pytorch/pytorch) (`torch`): BSD 3 Clause license; its wheels also bundle third party code under their own licenses.
 - [NumPy](https://github.com/numpy/numpy): BSD 3 Clause license; its wheels also bundle code under the 0BSD, MIT, Zlib and CC0 1.0 licenses.
